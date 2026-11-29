@@ -1,5 +1,5 @@
 # NAME: IP-Check
-# TOTAL: 64
+# TOTAL: 61
 
 # IP & DNS Leak Detection
 DOMAIN-SUFFIX,browserleaks.com
@@ -76,7 +76,7 @@ DOMAIN-SUFFIX,mydnsleaktest.com
 DOMAIN-SUFFIX,privacytest.info
 DOMAIN-SUFFIX,ovpnleaktest.com
 
-# Apple Push Notification service (APNs) - temporary proxy test
-DOMAIN-SUFFIX,push.apple.com
-DOMAIN-SUFFIX,push-apple.com.akadns.net
-DOMAIN,courier-push-apple.com.akadns.net
+# Apple Push Notification service (APNs) - disabled after successful test
+# DOMAIN-SUFFIX,push.apple.com
+# DOMAIN-SUFFIX,push-apple.com.akadns.net
+# DOMAIN,courier-push-apple.com.akadns.net
