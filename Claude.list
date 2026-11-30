@@ -1,38 +1,87 @@
-# 核心域名（DOMAIN-SUFFIX 已覆盖所有 *.anthropic.com 子域名）
+# NAME: Claude
+# UPDATED: 2026-11-30
+# TOTAL: 48
+# Shared Clash / Loon classical rules; policy assigned by client (US-Residential).
+# Coverage-first: retain existing coverage; include explicit shared dependencies.
+# Sources: user-supplied image and text lists, https://ip.net.coffee/claude/site.html
+# Reference: https://code.claude.com/docs/en/network-config
+# Reference: https://platform.claude.com/docs/en/api/ip-addresses
+# Community candidates are not proof of official ownership or actual use.
+
+# Core Claude / Anthropic product domains
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
-DOMAIN-SUFFIX,claudeusercontent.com
-
-# CDN 和静态资源
-DOMAIN,servd-anthropic-website.b-cdn.net
-DOMAIN,anthropic.com.cdn.cloudflare.net
-
-# 认证 / 内容
-DOMAIN,anthropic.auth0.com
-DOMAIN,anthropic-com.ghost.io
-
-# 监控和遥测
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,statsigapi.net
-DOMAIN,browser-intake-us5-datadoghq.com
-
-# 客服 / 第三方 widget
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN,cdn.usefathom.com
-
-# IP 段 / ASN 兜底
-IP-CIDR,160.79.104.0/21,no-resolve
-IP-CIDR6,2607:6bc0::/32,no-resolve
-IP-ASN,399358,no-resolve
-
-# Additional Claude endpoints
 DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,claude.dev
 DOMAIN-SUFFIX,claude.md
+
+# Community brand / product candidates (ownership or usage not fully verified)
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+
+# CDN, static content and hosted Claude endpoint
+DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
+DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net
 DOMAIN,claude.googleapis.com
+
+# Authentication and hosted content
+DOMAIN-SUFFIX,anthropic.auth0.com
+DOMAIN-SUFFIX,anthropic-com.ghost.io
+
+# Monitoring and telemetry (shared with unrelated services)
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,us5.datadoghq.com
+DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com
+# Deliberately broad Datadog keyword; explicit endpoints retained for auditability.
+DOMAIN-KEYWORD,datadog
+
+# Customer support and analytics (shared dependencies)
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercom-messenger.com
+DOMAIN-SUFFIX,cdn.usefathom.com
+
+# Shared risk detection, payment, messaging and maps
+# May affect other applications using these providers; not Claude-exclusive.
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,r.stripe.com
+DOMAIN-SUFFIX,fcmtoken.googleapis.com
+DOMAIN-SUFFIX,maps.googleapis.com
+
+# Shared challenge and identity services; normal provider requirements still apply.
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,frompersona.com
+DOMAIN-SUFFIX,yoti.com
+
+# Anthropic IP / ASN fallback
+# Published inbound IPv4: 160.79.104.0/23 and 153.61.224.0/22.
+# Wider /21 and /20 are published outbound ranges, retained for conservative coverage.
+IP-CIDR,160.79.104.0/21,no-resolve
 IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR,153.61.208.0/20,no-resolve
+# Existing /32 is broader than documented inbound /48; retain existing coverage.
+IP-CIDR6,2607:6bc0::/32,no-resolve
+IP-ASN,399358,no-resolve
+
+# Explicit exclusions (inactive; do not enable)
+# DOMAIN-KEYWORD,sentry - self-hosted and unrelated monitoring domains
+# DOMAIN-KEYWORD,sift - short generic keyword; unrelated domain matches
+# IP-CIDR,34.8.0.0/16,no-resolve - shared Google Cloud range, not Claude-exclusive
+# GEOSITE,anthropic - redundant against reviewed domain list; cross-client compatibility
+# GEOSITE,category-ntp - unrelated time synchronization; potential UDP failures
