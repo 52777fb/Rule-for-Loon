@@ -1,0 +1,18 @@
+# NAME: O2-DE
+# UPDATED: 2026-12-01
+# TOTAL: 5
+# O2 Germany - assign the German exit policy in Loon.
+# Scope limited to German O2 and Telefonica services.
+
+# Website, authentication, Mein O2 and redirects
+DOMAIN-SUFFIX,o2online.de
+DOMAIN-SUFFIX,o2.de
+
+# Mail service
+DOMAIN-SUFFIX,o2mail.de
+
+# Business customers
+DOMAIN-SUFFIX,o2business.de
+
+# German Telefonica corporate services
+DOMAIN-SUFFIX,telefonica.de
