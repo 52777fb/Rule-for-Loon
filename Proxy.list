@@ -1,5 +1,5 @@
-# NAME: IP-Check
-# TOTAL: 61
+# NAME: Proxy
+# TOTAL: 71
 
 # IP & DNS Leak Detection
 DOMAIN-SUFFIX,browserleaks.com
@@ -80,3 +80,19 @@ DOMAIN-SUFFIX,ovpnleaktest.com
 # DOMAIN-SUFFIX,push.apple.com
 # DOMAIN-SUFFIX,push-apple.com.akadns.net
 # DOMAIN,courier-push-apple.com.akadns.net
+
+# Gate exchange - official website and API/WebSocket domains
+# Reference: https://www.gate.com/docs/developers/apiv4/en/
+# Legacy WebSocket: https://www.gate.com/docs/websocket/index.html
+DOMAIN-SUFFIX,gate.com
+DOMAIN-SUFFIX,gate.io
+DOMAIN-SUFFIX,gateio.ws
+DOMAIN-SUFFIX,gateio.io
+DOMAIN-SUFFIX,gateapi.io
+
+# Gate resources and community-listed service domains (MetaCubeX gateio)
+DOMAIN-SUFFIX,gateimg.com
+DOMAIN-SUFFIX,gatedata.org
+DOMAIN-SUFFIX,gate.tv
+DOMAIN-SUFFIX,gateio.live
+DOMAIN-SUFFIX,gateio.services
