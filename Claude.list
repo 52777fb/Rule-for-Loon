@@ -1,6 +1,6 @@
 # NAME: Claude
-# UPDATED: 2026-11-30
-# TOTAL: 64
+# UPDATED: 2026-12-04
+# TOTAL: 65
 # Shared Clash / Loon classical rules; policy assigned by client (US-Residential).
 # Coverage-first: retain existing coverage; include explicit shared dependencies.
 # Self-contained: cross-provider overlap is intentional; do not prune based on other rule sets.
@@ -43,6 +43,8 @@ DOMAIN-SUFFIX,anthropic-com.ghost.io
 
 # Monitoring and telemetry (shared with unrelated services)
 DOMAIN-SUFFIX,sentry.io
+# Sentry public SDK/CDN resources; shared dependency, Claude usage not fully verified.
+DOMAIN-SUFFIX,sentry-cdn.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,us5.datadoghq.com
 DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com
