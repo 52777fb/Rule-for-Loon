@@ -1,5 +1,5 @@
 # NAME: Proxy
-# TOTAL: 71
+# TOTAL: 92
 
 # IP & DNS Leak Detection
 DOMAIN-SUFFIX,browserleaks.com
@@ -96,3 +96,38 @@ DOMAIN-SUFFIX,gatedata.org
 DOMAIN-SUFFIX,gate.tv
 DOMAIN-SUFFIX,gateio.live
 DOMAIN-SUFFIX,gateio.services
+
+# Grok / xAI - core web, app, API, content and account services
+# Sources: https://docs.grok.com/x-subscription/sign-in-domains
+# https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/xai
+# https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xai.list
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,x.ai
+DOMAIN-SUFFIX,grokusercontent.com
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,spacexsi.com
+DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,grok.x.com
+
+# Grok - X sign-in and platform resources (shared with X social platform)
+# Explicit grok.x.com retained above even though x.com covers it.
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,t.co
+
+# Grok Build / Agents Window - official network allowlist, optional for standalone chat
+# https://docs.grok.com/build/agents-window/enterprise
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursorvm.com
+
+# Grok Build - installation, updates, agent files and remote SSH
+# Shared Google Storage endpoint; keep exact host matches for cloud resources.
+DOMAIN,storage.googleapis.com
+DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
+DOMAIN,agent-stores.s3.amazonaws.com
+DOMAIN,cursor.blob.core.windows.net
