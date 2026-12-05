@@ -1,6 +1,6 @@
 # NAME: Claude
-# UPDATED: 2026-12-04
-# TOTAL: 65
+# UPDATED: 2026-12-05
+# TOTAL: 74
 # Shared Clash / Loon classical rules; policy assigned by client (US-Residential).
 # Coverage-first: retain existing coverage; include explicit shared dependencies.
 # Self-contained: cross-provider overlap is intentional; do not prune based on other rule sets.
@@ -99,6 +99,18 @@ DOMAIN-SUFFIX,modelcontextprotocol.io
 # Community-reported analytics dependencies (actual usage not independently verified)
 DOMAIN-SUFFIX,segment.io
 DOMAIN-SUFFIX,segment.com
+
+# Additional user-requested candidates (2026-12-05)
+# Shared third-party services; Claude usage is not confirmed for every domain.
+DOMAIN-SUFFIX,cloudflarecaptcha.com
+DOMAIN-SUFFIX,arkoselabs.com
+DOMAIN-SUFFIX,sift.com
+DOMAIN-SUFFIX,statsig.com
+DOMAIN-SUFFIX,honeycomb.io
+DOMAIN-SUFFIX,posthog.com
+DOMAIN-SUFFIX,amplitude.com
+DOMAIN-SUFFIX,launchdarkly.com
+DOMAIN-SUFFIX,claude.fedstart.com
 
 # Anthropic IP / ASN fallback
 # Published inbound IPv4: 160.79.104.0/23 and 153.61.224.0/22.
