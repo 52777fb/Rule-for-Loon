@@ -1,6 +1,6 @@
 # NAME: Claude
 # UPDATED: 2026-12-07
-# TOTAL: 78
+# TOTAL: 86
 # Shared Clash / Loon classical rules; policy assigned by client (US-Residential).
 # Coverage-first: retain existing coverage; include explicit shared dependencies.
 # Self-contained: cross-provider overlap is intentional; do not prune based on other rule sets.
@@ -118,6 +118,18 @@ DOMAIN,firebaseinstallations.googleapis.com
 DOMAIN,fcmregistrations.googleapis.com
 DOMAIN-SUFFIX,cloudflareinsights.com
 DOMAIN-SUFFIX,usefathom.com
+
+# Broad shared service coverage (2026-12-07)
+# User-requested Google, Cloudflare and commerce/payment domains; may include direct traffic.
+# Apple Push Notification service is intentionally not included.
+DOMAIN-SUFFIX,googleapis.com
+DOMAIN-SUFFIX,google.com
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,shopify.com
+DOMAIN-SUFFIX,link.com
+DOMAIN-SUFFIX,shop.app
+DOMAIN-SUFFIX,shop.com
 
 # Anthropic IP / ASN fallback
 # Published inbound IPv4: 160.79.104.0/23 and 153.61.224.0/22.
