@@ -1,6 +1,6 @@
 # NAME: Claude
-# UPDATED: 2026-12-05
-# TOTAL: 74
+# UPDATED: 2026-12-07
+# TOTAL: 78
 # Shared Clash / Loon classical rules; policy assigned by client (US-Residential).
 # Coverage-first: retain existing coverage; include explicit shared dependencies.
 # Self-contained: cross-provider overlap is intentional; do not prune based on other rule sets.
@@ -111,6 +111,13 @@ DOMAIN-SUFFIX,posthog.com
 DOMAIN-SUFFIX,amplitude.com
 DOMAIN-SUFFIX,launchdarkly.com
 DOMAIN-SUFFIX,claude.fedstart.com
+
+# Mobile registration and analytics supplements (2026-12-07)
+# HTTPS service endpoints; shared dependencies, Duet usage not independently verified.
+DOMAIN,firebaseinstallations.googleapis.com
+DOMAIN,fcmregistrations.googleapis.com
+DOMAIN-SUFFIX,cloudflareinsights.com
+DOMAIN-SUFFIX,usefathom.com
 
 # Anthropic IP / ASN fallback
 # Published inbound IPv4: 160.79.104.0/23 and 153.61.224.0/22.
