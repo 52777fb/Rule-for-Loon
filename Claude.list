@@ -1,6 +1,6 @@
 # NAME: Claude
 # UPDATED: 2026-12-07
-# TOTAL: 86
+# TOTAL: 90
 # Shared Clash / Loon classical rules; policy assigned by client (US-Residential).
 # Coverage-first: retain existing coverage; include explicit shared dependencies.
 # Self-contained: cross-provider overlap is intentional; do not prune based on other rule sets.
@@ -130,6 +130,15 @@ DOMAIN-SUFFIX,shopify.com
 DOMAIN-SUFFIX,link.com
 DOMAIN-SUFFIX,shop.app
 DOMAIN-SUFFIX,shop.com
+
+# Optional developer integration and preview resources (2026-12-07)
+# Claude Code Gerrit: https://code.claude.com/docs/en/network-config
+# GitHub content and assets: https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-access-to-githubcom-using-a-corporate-proxy
+# Claude Science preview resources (archived documentation): https://changelogs.core-directive.com/docs/change/9689
+DOMAIN-SUFFIX,googlesource.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,esm.sh
 
 # Anthropic IP / ASN fallback
 # Published inbound IPv4: 160.79.104.0/23 and 153.61.224.0/22.
