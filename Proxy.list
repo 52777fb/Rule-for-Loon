@@ -1,5 +1,5 @@
 # NAME: Proxy
-# TOTAL: 95
+# TOTAL: 94
 
 # IP & DNS Leak Detection
 DOMAIN-SUFFIX,browserleaks.com
@@ -90,7 +90,6 @@ DOMAIN-SUFFIX,ovpnleaktest.com
 # DITO App account portal API observed at my.dito.ph/ecare/webs in public client analysis.
 DOMAIN-SUFFIX,dito.ph
 DOMAIN-SUFFIX,ditobusiness.ph
-DOMAIN-SUFFIX,ditobizbayan.com.ph
 
 # Gate exchange - official website and API/WebSocket domains
 # Reference: https://www.gate.com/docs/developers/apiv4/en/
