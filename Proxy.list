@@ -1,5 +1,5 @@
 # NAME: Proxy
-# TOTAL: 103
+# TOTAL: 106
 
 # IP & DNS Leak Detection
 DOMAIN-SUFFIX,browserleaks.com
@@ -81,7 +81,6 @@ DOMAIN-SUFFIX,ovpnleaktest.com
 # DOMAIN-SUFFIX,push-apple.com.akadns.net
 # DOMAIN,courier-push-apple.com.akadns.net
 
-# Doit: Fun To-Do Lists (Jackson Rhodes)
 # Official privacy policy lists Supabase AI proxy, RevenueCat, Superwall and AppsFlyer Strict SDK.
 # Superwall hosts based on production iOS SDK; AppsFlyer hosts based on official iOS SDK privacy manifest.
 DOMAIN-SUFFIX,doit.industries
@@ -95,6 +94,14 @@ DOMAIN-SUFFIX,appsflyer.com
 DOMAIN-SUFFIX,appsflyersdk.com
 DOMAIN-SUFFIX,appsflyer-cn.com
 DOMAIN-SUFFIX,whappsflyer.com
+
+# DITO Telecommunity (Philippines) - official website, MyDITO, eShop and business services
+# Official site: https://dito.ph/ ; MyDITO: https://my.dito.ph/ ; eShop: https://eshop.dito.ph/
+# DITO Business: https://www.ditobusiness.ph/ ; BizBayan: https://ditobizbayan.ph/
+# DITO App account portal API observed at my.dito.ph/ecare/webs in public client analysis.
+DOMAIN-SUFFIX,dito.ph
+DOMAIN-SUFFIX,ditobizbayan.ph
+DOMAIN-SUFFIX,ditobusiness.ph
 
 # Gate exchange - official website and API/WebSocket domains
 # Reference: https://www.gate.com/docs/developers/apiv4/en/
