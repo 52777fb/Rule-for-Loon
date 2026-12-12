@@ -1,5 +1,5 @@
 # NAME: Proxy
-# TOTAL: 92
+# TOTAL: 103
 
 # IP & DNS Leak Detection
 DOMAIN-SUFFIX,browserleaks.com
@@ -80,6 +80,21 @@ DOMAIN-SUFFIX,ovpnleaktest.com
 # DOMAIN-SUFFIX,push.apple.com
 # DOMAIN-SUFFIX,push-apple.com.akadns.net
 # DOMAIN,courier-push-apple.com.akadns.net
+
+# Doit: Fun To-Do Lists (Jackson Rhodes)
+# Official privacy policy lists Supabase AI proxy, RevenueCat, Superwall and AppsFlyer Strict SDK.
+# Superwall hosts based on production iOS SDK; AppsFlyer hosts based on official iOS SDK privacy manifest.
+DOMAIN-SUFFIX,doit.industries
+DOMAIN-SUFFIX,supabase.co
+DOMAIN,api.revenuecat.com
+DOMAIN,api.rc-backup.com
+DOMAIN-SUFFIX,superwall.me
+DOMAIN-SUFFIX,superwall.com
+DOMAIN-SUFFIX,superwall-enrichment.com
+DOMAIN-SUFFIX,appsflyer.com
+DOMAIN-SUFFIX,appsflyersdk.com
+DOMAIN-SUFFIX,appsflyer-cn.com
+DOMAIN-SUFFIX,whappsflyer.com
 
 # Gate exchange - official website and API/WebSocket domains
 # Reference: https://www.gate.com/docs/developers/apiv4/en/
