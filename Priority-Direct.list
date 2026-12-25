@@ -1,5 +1,5 @@
 # NAME: Priority-Direct
-# TOTAL: 18
+# TOTAL: 21
 # Shared Clash / Loon direct exceptions for verified rule conflicts.
 # Place before Advertising; keep security rejection rules ahead where applicable.
 # Apple iCloud diagnostics: https://support.apple.com/zh-cn/101555
@@ -36,6 +36,9 @@ DOMAIN,global-download.acer.com
 DOMAIN-SUFFIX,upd.kaspersky.com
 DOMAIN,crl.kaspersky.com
 
-# Wise / TransferWise - production services
+# Wise / TransferWise - official services and related sites
 DOMAIN-SUFFIX,wise.com
 DOMAIN-SUFFIX,transferwise.com
+DOMAIN-SUFFIX,wise-sandbox.com
+DOMAIN-SUFFIX,wise.jobs
+DOMAIN-SUFFIX,transferwise.tech
