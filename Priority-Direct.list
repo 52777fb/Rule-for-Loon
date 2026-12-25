@@ -1,5 +1,5 @@
 # NAME: Priority-Direct
-# TOTAL: 16
+# TOTAL: 18
 # Shared Clash / Loon direct exceptions for verified rule conflicts.
 # Place before Advertising; keep security rejection rules ahead where applicable.
 # Apple iCloud diagnostics: https://support.apple.com/zh-cn/101555
@@ -35,3 +35,7 @@ DOMAIN,global-download.acer.com
 # Kaspersky updates and certificate revocation
 DOMAIN-SUFFIX,upd.kaspersky.com
 DOMAIN,crl.kaspersky.com
+
+# Wise / TransferWise - production services
+DOMAIN-SUFFIX,wise.com
+DOMAIN-SUFFIX,transferwise.com
