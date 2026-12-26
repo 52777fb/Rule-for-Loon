@@ -1,0 +1,276 @@
+# Universal Clash / Mihomo override & routing template (node-agnostic)
+# Repo: https://github.com/52777fb/Rule-for-Loon
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  force-dns-mapping: false
+  sniff:
+    TLS:
+      ports:
+        - 443
+    HTTP:
+      ports:
+        - 80
+        - 8080
+        - 8443
+
+# ── DNS ────────────────────────────────────────
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.19.0.1/16
+  fake-ip-range6: 2001:2::0/64
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+    - '+.home.arpa'
+    - '+.invalid'
+    - '+.localhost'
+    - '+.pool.ntp.org'
+    - time.*.com
+    - ntp.*.com
+    - msftconnecttest.com
+    - msftncsi.com
+  respect-rules: true
+  prefer-h3: false
+  default-nameserver:
+    - tls://223.5.5.5:853
+    - tls://120.53.53.53:853
+  nameserver:
+    - 'https://1.1.1.1/dns-query#PROXY'
+    - 'https://8.8.8.8/dns-query#PROXY'
+  proxy-server-nameserver:
+    - 'tls://223.5.5.5:853#DIRECT'
+    - 'tls://120.53.53.53:853#DIRECT'
+  nameserver-policy:
+    '+.localhost':
+      - rcode://success
+    '+.invalid':
+      - rcode://name_error
+    '+.lan':
+      - rcode://name_error
+    '+.local':
+      - rcode://name_error
+    '+.home.arpa':
+      - rcode://name_error
+    'geosite:private':
+      - rcode://name_error
+    'raw.githubusercontent.com':
+      - 'https://1.1.1.1/dns-query#PROXY'
+      - 'https://8.8.8.8/dns-query#PROXY'
+    'rule-set:Priority-Direct':
+      - 'tls://223.5.5.5:853#DIRECT'
+      - 'tls://120.53.53.53:853#DIRECT'
+    'rule-set:Claude,MuseAI,Gemini,OpenAI,Antigravity,Bybit,Proxy':
+      - 'https://1.1.1.1/dns-query#PROXY'
+      - 'https://8.8.8.8/dns-query#PROXY'
+    'rule-set:Lan,Apple,Microsoft':
+      - 'tls://223.5.5.5:853#DIRECT'
+      - 'tls://120.53.53.53:853#DIRECT'
+    'rule-set:Global,Global-Supplementary':
+      - 'https://1.1.1.1/dns-query#PROXY'
+      - 'https://8.8.8.8/dns-query#PROXY'
+    'geosite:cn':
+      - 'tls://223.5.5.5:853#DIRECT'
+      - 'tls://120.53.53.53:853#DIRECT'
+
+hosts:
+  localhost:
+    - 127.0.0.1
+    - "::1"
+  '+.localhost':
+    - 127.0.0.1
+    - "::1"
+
+# ── 远程规则集 ────────────────────────────────────
+rule-providers:
+  Priority-Reject:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Priority-Reject.yaml
+    path: ./ruleset/Priority-Reject.yaml
+    interval: 86400
+
+  Priority-Direct:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Priority-Direct.list
+    path: ./ruleset/Priority-Direct.list
+    interval: 86400
+
+  Advertising:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-mihomo.mrs
+    path: ./ruleset/Advertising.mrs
+    interval: 86400
+
+  Claude:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Claude.list
+    path: ./ruleset/Claude.list
+    interval: 86400
+
+  MuseAI:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/MuseAI.list
+    path: ./ruleset/MuseAI.list
+    interval: 86400
+
+  Gemini:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Gemini.list
+    path: ./ruleset/Gemini.list
+    interval: 86400
+
+  OpenAI:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/OpenAI.list
+    path: ./ruleset/OpenAI.list
+    interval: 86400
+
+  Antigravity:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Antigravity.list
+    path: ./ruleset/Antigravity.list
+    interval: 86400
+
+  Bybit:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/bybit.list
+    path: ./ruleset/Bybit.list
+    interval: 86400
+
+  Proxy:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Proxy.list
+    path: ./ruleset/Proxy.list
+    interval: 86400
+
+  Lan:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://rule.kelee.one/Clash/Lan.yaml
+    path: ./ruleset/Lan.yaml
+    interval: 86400
+
+  Apple:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Apple.list
+    path: ./ruleset/Apple.list
+    interval: 86400
+
+  Microsoft:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Microsoft.list
+    path: ./ruleset/Microsoft.list
+    interval: 86400
+
+  Global:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://rule.kelee.one/Clash/Global.yaml
+    path: ./ruleset/Global.yaml
+    interval: 86400
+
+  Global-Supplementary:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Global-Supplementary.list
+    path: ./ruleset/Global-Supplementary.list
+    interval: 86400
+
+# ── 分流规则 ────────────────────────────────────
+rules:
+  # Rule Update
+  - 'AND,((NETWORK,udp),(DOMAIN,raw.githubusercontent.com)),REJECT'
+  - DOMAIN,raw.githubusercontent.com,US-Residential
+
+  # Priority-Reject
+  - RULE-SET,Priority-Reject,REJECT
+  - DOMAIN-SUFFIX,invalid,REJECT
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,home.arpa,DIRECT
+  - RULE-SET,Priority-Direct,DIRECT
+
+  # Advertising
+  - RULE-SET,Advertising,REJECT
+
+  # Priority-Routing
+  - 'AND,((NETWORK,udp),(RULE-SET,Claude)),REJECT'
+  - RULE-SET,Claude,US-Residential
+
+  - 'AND,((NETWORK,udp),(RULE-SET,MuseAI)),REJECT'
+  - RULE-SET,MuseAI,US-Residential
+
+  - 'AND,((NETWORK,udp),(RULE-SET,Gemini)),REJECT'
+  - RULE-SET,Gemini,US-Residential
+
+  - 'AND,((NETWORK,udp),(RULE-SET,OpenAI)),REJECT'
+  - RULE-SET,OpenAI,US-Residential
+
+  - 'AND,((NETWORK,udp),(RULE-SET,Antigravity)),REJECT'
+  - RULE-SET,Antigravity,US-Residential
+
+  - 'AND,((NETWORK,udp),(RULE-SET,Bybit)),REJECT'
+  - RULE-SET,Bybit,US-Residential
+
+  # Proxy
+  - 'AND,((NETWORK,udp),(RULE-SET,Proxy)),REJECT'
+  - RULE-SET,Proxy,US-Residential
+
+  # Direct
+  - RULE-SET,Lan,DIRECT
+  - RULE-SET,Apple,DIRECT
+  - RULE-SET,Microsoft,DIRECT
+
+  # Global
+  - 'AND,((NETWORK,udp),(RULE-SET,Global)),REJECT'
+  - RULE-SET,Global,US-Residential
+
+  # Global-Supplementary
+  - 'AND,((NETWORK,udp),(RULE-SET,Global-Supplementary)),REJECT'
+  - RULE-SET,Global-Supplementary,US-Residential
+
+  # Domestic UDP
+  - 'AND,((NETWORK,udp),(GEOSITE,cn)),DIRECT'
+  - 'AND,((NETWORK,udp),(GEOIP,CN,no-resolve)),DIRECT'
+
+  # UDP Fallback
+  - NETWORK,udp,REJECT
+  - 'AND,((NETWORK,tcp),(DOMAIN-REGEX,^$),(GEOIP,CN,no-resolve)),DIRECT'
+  - 'AND,((NETWORK,tcp),(DOMAIN-REGEX,^$)),US-Residential'
+
+  # Final
+  - MATCH,DIRECT
