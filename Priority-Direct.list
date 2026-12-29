@@ -1,5 +1,5 @@
 # NAME: Priority-Direct
-# TOTAL: 21
+# TOTAL: 29
 # Shared Clash / Loon direct exceptions for verified rule conflicts.
 # Place before Advertising; keep security rejection rules ahead where applicable.
 # Apple iCloud diagnostics: https://support.apple.com/zh-cn/101555
@@ -42,3 +42,15 @@ DOMAIN-SUFFIX,transferwise.com
 DOMAIN-SUFFIX,wise-sandbox.com
 DOMAIN-SUFFIX,wise.jobs
 DOMAIN-SUFFIX,transferwise.tech
+
+# iFAST Global Bank, verified redirects and related payment / group services
+# Sources: https://www.ifastgb.com/ ; https://www.ezremit.com/
+# https://www.ifastcorp.com/ifastcorp/business/business-divisions.tpl?lang=en
+DOMAIN-SUFFIX,ifastgb.com
+DOMAIN-SUFFIX,ifastgb.co.uk
+DOMAIN-SUFFIX,ifastglobalbank.com
+DOMAIN-SUFFIX,ifastglobalbank.co.uk
+DOMAIN-SUFFIX,ezremit.com
+DOMAIN-SUFFIX,ifastcorp.com
+DOMAIN-SUFFIX,ifastfinancial.com
+DOMAIN-SUFFIX,ifastfintech.com
