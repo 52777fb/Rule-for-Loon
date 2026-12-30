@@ -1,6 +1,5 @@
 # NAME: Global-Supplementary
-# UPDATED: 2026-11-28
-# TOTAL: 83
+# UPDATED: 2026-12-30
 # DESC: Shared Clash / Loon proxy supplements; no inline policy.
 
 # --- GoMoney 钱包 ---
@@ -11,14 +10,6 @@ DOMAIN-KEYWORD,bitkeep
 
 # Infini 核心域名
 DOMAIN-SUFFIX,infini.money
-
-# --- Gate 交易所 ---
-DOMAIN-SUFFIX,gate.com
-DOMAIN-SUFFIX,gateio.ws
-DOMAIN-SUFFIX,gate.io
-DOMAIN,gimg2.staticimgs.com
-DOMAIN,icon.staticimgs.com
-DOMAIN-SUFFIX,gateimg.com
 
 # --- 查漏补缺 ---
 DOMAIN-SUFFIX,xasiat.com
