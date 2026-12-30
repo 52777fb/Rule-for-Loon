@@ -1,5 +1,5 @@
 # NAME: Priority-Direct
-# TOTAL: 70
+# TOTAL: 53
 # Shared Clash / Loon direct exceptions for verified rule conflicts.
 # Place before Advertising; keep security rejection rules ahead where applicable.
 # Apple iCloud diagnostics: https://support.apple.com/zh-cn/101555
@@ -55,18 +55,15 @@ DOMAIN-SUFFIX,ifastcorp.com
 DOMAIN-SUFFIX,ifastfinancial.com
 DOMAIN-SUFFIX,ifastfintech.com
 
-# Bybit - all existing rules migrated from bybit.list (2026-12-30)
-# --- 域名匹配 ---
+# Bybit - dedicated domains; generic services and unverified IPs excluded
 DOMAIN,bybit-exchange.github.io
 DOMAIN,monitor-frontend-collector.a.bybit-aws.com
 DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
 DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.biz
-DOMAIN-SUFFIX,bybit.net
 DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit.global
-DOMAIN-SUFFIX,bybitapi.com
 DOMAIN-SUFFIX,bybits.org
 DOMAIN-SUFFIX,bytick.com
 DOMAIN-SUFFIX,byapis.com
@@ -77,33 +74,9 @@ DOMAIN-SUFFIX,bybdc6.com
 DOMAIN-SUFFIX,byabcde.com
 DOMAIN-SUFFIX,byapps.net
 DOMAIN-SUFFIX,byd3c3.com
-DOMAIN-SUFFIX,bybit.co.kr
-DOMAIN-SUFFIX,bybit.com.br
-DOMAIN-SUFFIX,geetest.com
-DOMAIN-SUFFIX,appsflyer.com
-DOMAIN-SUFFIX,appsflyersdk.com
-DOMAIN-SUFFIX,app-measurement.com
-
-# --- IP 段 ---
-IP-CIDR,13.32.121.6/32,no-resolve
-IP-CIDR,13.33.187.108/32,no-resolve
-IP-CIDR,15.109.230.182/32,no-resolve
-IP-CIDR,43.133.238.145/32,no-resolve
-IP-CIDR,43.133.241.84/32,no-resolve
-IP-CIDR,142.251.215.234/32,no-resolve
-IP-CIDR,3.160.150.37/32,no-resolve
-
-# --- 行为特征 (仅限支持的客户端) ---
-# USER-AGENT,Bybit*
-# PROCESS-NAME,com.bybit.app
-# PROCESS-NAME,com.bybit.global
-
-# --- Regional services ---
 DOMAIN-SUFFIX,bybit.eu
 DOMAIN-SUFFIX,bybit.tr
 DOMAIN-SUFFIX,bybit.kz
 DOMAIN-SUFFIX,bybit.ae
 DOMAIN-SUFFIX,bybit.id
 DOMAIN-SUFFIX,bybitgeorgia.ge
-DOMAIN-SUFFIX,manepa.jp
-DOMAIN-SUFFIX,spark-fintech.com
