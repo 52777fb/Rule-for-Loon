@@ -25,6 +25,7 @@ DOMAIN-SUFFIX,claudepages.dev
 DOMAIN-SUFFIX,claudestudio.com
 DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
 DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net
+DOMAIN-SUFFIX,anthropic.statuspage.io
 DOMAIN,claude.googleapis.com
 DOMAIN-SUFFIX,anthropic.auth0.com
 DOMAIN-SUFFIX,anthropic-com.ghost.io
@@ -110,6 +111,7 @@ DOMAIN-SUFFIX,hatch.club
 DOMAIN-SUFFIX,instagram.com
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
+DOMAIN-SUFFIX,messenger.com
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,metaaiusercontent.com
@@ -160,6 +162,7 @@ DOMAIN,oauth2.googleapis.com
 DOMAIN,jnn-pa.googleapis.com
 DOMAIN,waa-pa.clients6.google.com
 DOMAIN,ogs.google.com
+DOMAIN-SUFFIX,googleusercontent.com
 DOMAIN,lh3.googleusercontent.com
 DOMAIN,lh5.googleusercontent.com
 DOMAIN,ssl.gstatic.com
@@ -169,6 +172,8 @@ DOMAIN,optimizationguide-pa.googleapis.com
 # ── OpenAI / ChatGPT ───────────────────────────────────────
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,oai.sh
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,oaistatsig.com
