@@ -45,7 +45,7 @@ dns:
     - 'https://8.8.8.8/dns-query#PROXY'
   proxy-server-nameserver:
     - 'tls://223.5.5.5:853#DIRECT'
-    - 'tls://120.53.53.53#DIRECT'
+    - 'tls://120.53.53.53:853#DIRECT'
   nameserver-policy:
     '+.localhost':
       - rcode://success
@@ -62,7 +62,7 @@ dns:
     'raw.githubusercontent.com':
       - 'https://1.1.1.1/dns-query#PROXY'
       - 'https://8.8.8.8/dns-query#PROXY'
-    'rule-set:Claude,MuseAI,Gemini,OpenAI,Antigravity,Proxy':
+    'rule-set:AI,Proxy':
       - 'https://1.1.1.1/dns-query#PROXY'
       - 'https://8.8.8.8/dns-query#PROXY'
     'rule-set:Priority-Direct,Lan,Apple,Microsoft':
@@ -101,44 +101,12 @@ rule-providers:
     path: ./ruleset/Advertising.mrs
     interval: 86400
 
-  Claude:
+  AI:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Claude.list
-    path: ./ruleset/Claude.list
-    interval: 86400
-
-  MuseAI:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/MuseAI.list
-    path: ./ruleset/MuseAI.list
-    interval: 86400
-
-  Gemini:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Gemini.list
-    path: ./ruleset/Gemini.list
-    interval: 86400
-
-  OpenAI:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/OpenAI.list
-    path: ./ruleset/OpenAI.list
-    interval: 86400
-
-  Antigravity:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Antigravity.list
-    path: ./ruleset/Antigravity.list
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/AI.list
+    path: ./ruleset/AI.list
     interval: 86400
 
   Proxy:
@@ -215,20 +183,8 @@ rules:
   - RULE-SET,Advertising,REJECT
 
   # AI & Priority Proxy
-  - 'AND,((NETWORK,udp),(RULE-SET,Claude)),REJECT'
-  - RULE-SET,Claude,PROXY
-
-  - 'AND,((NETWORK,udp),(RULE-SET,MuseAI)),REJECT'
-  - RULE-SET,MuseAI,PROXY
-
-  - 'AND,((NETWORK,udp),(RULE-SET,Gemini)),REJECT'
-  - RULE-SET,Gemini,PROXY
-
-  - 'AND,((NETWORK,udp),(RULE-SET,OpenAI)),REJECT'
-  - RULE-SET,OpenAI,PROXY
-
-  - 'AND,((NETWORK,udp),(RULE-SET,Antigravity)),REJECT'
-  - RULE-SET,Antigravity,PROXY
+  - 'AND,((NETWORK,udp),(RULE-SET,AI)),REJECT'
+  - RULE-SET,AI,PROXY
 
   - 'AND,((NETWORK,udp),(RULE-SET,Proxy)),REJECT'
   - RULE-SET,Proxy,PROXY
