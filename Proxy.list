@@ -91,6 +91,21 @@ DOMAIN-SUFFIX,ovpnleaktest.com
 DOMAIN-SUFFIX,dito.ph
 DOMAIN-SUFFIX,ditobusiness.ph
 
+# Meta short links & supplementary domains
+DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,fb.audio
+DOMAIN-SUFFIX,metaquest.com
+DOMAIN-SUFFIX,fb.me
+DOMAIN-SUFFIX,fb.watch
+DOMAIN-SUFFIX,fb.gg
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,fburl.com
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,tfbnw.net
+DOMAIN-SUFFIX,workplace.com
+DOMAIN-SUFFIX,facebookwork.com
+
 # Grok / xAI - core web, app, API, content and account services
 # Sources: https://docs.grok.com/x-subscription/sign-in-domains
 # https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/xai
