@@ -65,7 +65,7 @@ dns:
     'rule-set:Priority-Direct':
       - 'tls://223.5.5.5:853#DIRECT'
       - 'tls://120.53.53.53:853#DIRECT'
-    'rule-set:Claude,MuseAI,Gemini,OpenAI,Antigravity,Bybit,Proxy':
+    'rule-set:Claude,MuseAI,Gemini,OpenAI,Antigravity,Proxy':
       - 'https://1.1.1.1/dns-query#PROXY'
       - 'https://8.8.8.8/dns-query#PROXY'
     'rule-set:Lan,Apple,Microsoft':
@@ -152,14 +152,6 @@ rule-providers:
     path: ./ruleset/Antigravity.list
     interval: 86400
 
-  Bybit:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/bybit.list
-    path: ./ruleset/Bybit.list
-    interval: 86400
-
   Proxy:
     type: http
     behavior: classical
@@ -241,9 +233,6 @@ rules:
 
   - 'AND,((NETWORK,udp),(RULE-SET,Antigravity)),REJECT'
   - RULE-SET,Antigravity,US-Residential
-
-  - 'AND,((NETWORK,udp),(RULE-SET,Bybit)),REJECT'
-  - RULE-SET,Bybit,US-Residential
 
   # Proxy
   - 'AND,((NETWORK,udp),(RULE-SET,Proxy)),REJECT'
