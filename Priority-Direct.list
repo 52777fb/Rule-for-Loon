@@ -1,5 +1,5 @@
 # NAME: Priority-Direct
-# TOTAL: 53
+# TOTAL: 65
 # Shared Clash / Loon direct exceptions for verified rule conflicts.
 # Place before Advertising; keep security rejection rules ahead where applicable.
 # Apple iCloud diagnostics: https://support.apple.com/zh-cn/101555
@@ -80,3 +80,19 @@ DOMAIN-SUFFIX,bybit.kz
 DOMAIN-SUFFIX,bybit.ae
 DOMAIN-SUFFIX,bybit.id
 DOMAIN-SUFFIX,bybitgeorgia.ge
+
+# Binance - Kelee Loon rules snapshot (2026-10-29)
+# Community-listed service domains; ownership not independently verified for every alias.
+# Source: https://github.com/IamNewHands/loon-rules/blob/main/loon/Binance.lsr
+DOMAIN-SUFFIX,bnbzh.ac
+DOMAIN-SUFFIX,saasexch.cc
+DOMAIN-SUFFIX,binance.cloud
+DOMAIN-SUFFIX,bnappzh.co
+DOMAIN-SUFFIX,appsflayer.com
+DOMAIN-SUFFIX,binance.com
+DOMAIN-SUFFIX,binancecnt.com
+DOMAIN-SUFFIX,binancefuture.com
+DOMAIN-SUFFIX,bnbstatic.com
+DOMAIN-SUFFIX,bntrace.com
+DOMAIN-SUFFIX,saasexch.com
+DOMAIN-SUFFIX,binance.me
