@@ -1,7 +1,5 @@
 # NAME: Priority-Direct
-# TOTAL: 65
 # Shared Clash / Loon direct exceptions for verified rule conflicts.
-# Place before Advertising; keep security rejection rules ahead where applicable.
 # Apple iCloud diagnostics: https://support.apple.com/zh-cn/101555
 DOMAIN,metrics.icloud.com
 
@@ -96,3 +94,43 @@ DOMAIN-SUFFIX,bnbstatic.com
 DOMAIN-SUFFIX,bntrace.com
 DOMAIN-SUFFIX,saasexch.com
 DOMAIN-SUFFIX,binance.me
+
+# OKX
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okx.ac
+DOMAIN-SUFFIX,okx.cab
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,okx-dns.com
+DOMAIN-SUFFIX,okx-dns1.com
+DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,okg.com
+
+# Gate
+DOMAIN-SUFFIX,gate.com
+DOMAIN-SUFFIX,gate.io
+DOMAIN-SUFFIX,gateio.ws
+DOMAIN-SUFFIX,gateio.io
+DOMAIN-SUFFIX,gateapi.io
+DOMAIN-SUFFIX,gateimg.com
+DOMAIN-SUFFIX,gatedata.org
+DOMAIN-SUFFIX,gate.tv
+DOMAIN-SUFFIX,gateio.live
+DOMAIN-SUFFIX,gateio.services
+DOMAIN,gimg2.staticimgs.com
+DOMAIN,icon.staticimgs.com
+
+# Bitget
+DOMAIN-SUFFIX,bitget.com
+DOMAIN-SUFFIX,bitget.org
+DOMAIN-SUFFIX,bitgetimg.com
+DOMAIN-SUFFIX,bitgetapp.com
+DOMAIN-KEYWORD,bitkeep
+
+# Peanut (花生)
+DOMAIN-SUFFIX,hkpeanut.com
+DOMAIN-SUFFIX,peanut.to
+DOMAIN-SUFFIX,peanut.me
+
+# Starryblu
+DOMAIN-SUFFIX,starryblu.com
