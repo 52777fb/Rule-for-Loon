@@ -204,7 +204,7 @@ rule-providers:
 rules:
   # Rule Update
   - 'AND,((NETWORK,udp),(DOMAIN,raw.githubusercontent.com)),REJECT'
-  - DOMAIN,raw.githubusercontent.com,US-Residential
+  - DOMAIN,raw.githubusercontent.com,PROXY
 
   # Priority-Reject
   - RULE-SET,Priority-Reject,REJECT
@@ -220,23 +220,23 @@ rules:
 
   # Priority-Routing
   - 'AND,((NETWORK,udp),(RULE-SET,Claude)),REJECT'
-  - RULE-SET,Claude,US-Residential
+  - RULE-SET,Claude,PROXY
 
   - 'AND,((NETWORK,udp),(RULE-SET,MuseAI)),REJECT'
-  - RULE-SET,MuseAI,US-Residential
+  - RULE-SET,MuseAI,PROXY
 
   - 'AND,((NETWORK,udp),(RULE-SET,Gemini)),REJECT'
-  - RULE-SET,Gemini,US-Residential
+  - RULE-SET,Gemini,PROXY
 
   - 'AND,((NETWORK,udp),(RULE-SET,OpenAI)),REJECT'
-  - RULE-SET,OpenAI,US-Residential
+  - RULE-SET,OpenAI,PROXY
 
   - 'AND,((NETWORK,udp),(RULE-SET,Antigravity)),REJECT'
-  - RULE-SET,Antigravity,US-Residential
+  - RULE-SET,Antigravity,PROXY
 
   # Proxy
   - 'AND,((NETWORK,udp),(RULE-SET,Proxy)),REJECT'
-  - RULE-SET,Proxy,US-Residential
+  - RULE-SET,Proxy,PROXY
 
   # Direct
   - RULE-SET,Lan,DIRECT
@@ -245,11 +245,11 @@ rules:
 
   # Global
   - 'AND,((NETWORK,udp),(RULE-SET,Global)),REJECT'
-  - RULE-SET,Global,US-Residential
+  - RULE-SET,Global,PROXY
 
   # Global-Supplementary
   - 'AND,((NETWORK,udp),(RULE-SET,Global-Supplementary)),REJECT'
-  - RULE-SET,Global-Supplementary,US-Residential
+  - RULE-SET,Global-Supplementary,PROXY
 
   # Domestic UDP
   - 'AND,((NETWORK,udp),(GEOSITE,cn)),DIRECT'
@@ -258,7 +258,7 @@ rules:
   # UDP Fallback
   - NETWORK,udp,REJECT
   - 'AND,((NETWORK,tcp),(DOMAIN-REGEX,^$),(GEOIP,CN,no-resolve)),DIRECT'
-  - 'AND,((NETWORK,tcp),(DOMAIN-REGEX,^$)),US-Residential'
+  - 'AND,((NETWORK,tcp),(DOMAIN-REGEX,^$)),PROXY'
 
   # Final
   - MATCH,DIRECT
