@@ -45,7 +45,7 @@ dns:
     - 'https://8.8.8.8/dns-query#PROXY'
   proxy-server-nameserver:
     - 'tls://223.5.5.5:853#DIRECT'
-    - 'tls://120.53.53.53:853#DIRECT'
+    - 'tls://120.53.53.53#DIRECT'
   nameserver-policy:
     '+.localhost':
       - rcode://success
@@ -62,13 +62,10 @@ dns:
     'raw.githubusercontent.com':
       - 'https://1.1.1.1/dns-query#PROXY'
       - 'https://8.8.8.8/dns-query#PROXY'
-    'rule-set:Priority-Direct':
-      - 'tls://223.5.5.5:853#DIRECT'
-      - 'tls://120.53.53.53:853#DIRECT'
     'rule-set:Claude,MuseAI,Gemini,OpenAI,Antigravity,Proxy':
       - 'https://1.1.1.1/dns-query#PROXY'
       - 'https://8.8.8.8/dns-query#PROXY'
-    'rule-set:Lan,Apple,Microsoft':
+    'rule-set:Priority-Direct,Lan,Apple,Microsoft':
       - 'tls://223.5.5.5:853#DIRECT'
       - 'tls://120.53.53.53:853#DIRECT'
     'rule-set:Global,Global-Supplementary':
@@ -94,14 +91,6 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Priority-Reject.yaml
     path: ./ruleset/Priority-Reject.yaml
-    interval: 86400
-
-  Priority-Direct:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Priority-Direct.list
-    path: ./ruleset/Priority-Direct.list
     interval: 86400
 
   Advertising:
@@ -160,6 +149,14 @@ rule-providers:
     path: ./ruleset/Proxy.list
     interval: 86400
 
+  Priority-Direct:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/52777fb/Rule-for-Loon/refs/heads/main/Priority-Direct.list
+    path: ./ruleset/Priority-Direct.list
+    interval: 86400
+
   Lan:
     type: http
     behavior: classical
@@ -206,19 +203,18 @@ rules:
   - 'AND,((NETWORK,udp),(DOMAIN,raw.githubusercontent.com)),REJECT'
   - DOMAIN,raw.githubusercontent.com,PROXY
 
-  # Priority-Reject
+  # Local & WebRTC Protection
   - RULE-SET,Priority-Reject,REJECT
   - DOMAIN-SUFFIX,invalid,REJECT
   - DOMAIN-SUFFIX,localhost,DIRECT
   - DOMAIN-SUFFIX,lan,DIRECT
   - DOMAIN-SUFFIX,local,DIRECT
   - DOMAIN-SUFFIX,home.arpa,DIRECT
-  - RULE-SET,Priority-Direct,DIRECT
 
   # Advertising
   - RULE-SET,Advertising,REJECT
 
-  # Priority-Routing
+  # AI & Priority Proxy
   - 'AND,((NETWORK,udp),(RULE-SET,Claude)),REJECT'
   - RULE-SET,Claude,PROXY
 
@@ -234,11 +230,11 @@ rules:
   - 'AND,((NETWORK,udp),(RULE-SET,Antigravity)),REJECT'
   - RULE-SET,Antigravity,PROXY
 
-  # Proxy
   - 'AND,((NETWORK,udp),(RULE-SET,Proxy)),REJECT'
   - RULE-SET,Proxy,PROXY
 
   # Direct
+  - RULE-SET,Priority-Direct,DIRECT
   - RULE-SET,Lan,DIRECT
   - RULE-SET,Apple,DIRECT
   - RULE-SET,Microsoft,DIRECT
@@ -247,7 +243,6 @@ rules:
   - 'AND,((NETWORK,udp),(RULE-SET,Global)),REJECT'
   - RULE-SET,Global,PROXY
 
-  # Global-Supplementary
   - 'AND,((NETWORK,udp),(RULE-SET,Global-Supplementary)),REJECT'
   - RULE-SET,Global-Supplementary,PROXY
 
